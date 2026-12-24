@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>TIB League | Rocket League</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #090909;
+      color: white;
+    }
+
+    header {
+      height: 75px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #111;
+      border-bottom: 2px solid #e32636;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #e32636;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: #e32636;
+    }
+
+    .hero {
+      min-height: 490px;
+      padding: 80px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, #351015 0%, #151010 45%, #090909 80%);
+    }
+
+    .hero-label {
+      color: #e32636;
+      font-weight: bold;
+      letter-spacing: 5px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 82px);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #e32636;
+    }
+
+    .hero p {
+      color: #bbb;
+      font-size: 17px;
+      max-width: 550px;
+      line-height: 1.6;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 15px 32px;
+      background: #e32636;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+      transition: 0.2s;
+    }
+
+    .hero-button:hover {
+      background: #b91626;
+      transform: translateY(-2px);
+    }
+
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 55px 25px;
+    }
+
+    .section-title {
+      font-size: 27px;
+      margin-bottom: 25px;
+      border-left: 4px solid #e32636;
+      padding-left: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 7px;
+      padding: 25px;
+      min-height: 155px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: #e32636;
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #999;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 18px;
+      color: #e32636;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .about {
+      margin-top: 55px;
+      padding: 30px;
+      background: #151515;
+      border-radius: 7px;
+      border: 1px solid #292929;
+    }
+
+    .about p {
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      background: #111;
+      border-top: 1px solid #292929;
+      color: #777;
+      font-size: 13px;
+    }
+
+    footer span {
+      color: #e32636;
+      font-weight: bold;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">TIB<span>.</span> LEAGUE</div>
+
+    <nav>
+      <a href="#inicio">INICIO</a>
+      <a href="#clasificacion">CLASIFICACIÓN</a>
+      <a href="#partidos">PARTIDOS</a>
+      <a href="#jugadores">JUGADORES</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-label">THE COMPETITION STARTS HERE</div>
+
+    <h1>WELCOME TO<br><span>TIB LEAGUE</span></h1>
+
+    <p>
+      Tres jugadores. Una competición.
+      Un solo objetivo: convertirse en campeón.
+    </p>
+
+    <a href="#partidos" class="hero-button">EXPLORAR LA LIGA</a>
+  </section>
+
+  <main>
+
+    <section id="clasificacion">
+      <h2 class="section-title">CLASIFICACIÓN</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>🏆 Clasificación general</h3>
+          <p>Consulta las posiciones y los puntos de cada jugador.</p>
+          <a href="#clasificacion">PRÓXIMAMENTE →</a>
+        </div>
+
+        <div class="card">
+          <h3>📊 Estadísticas</h3>
+          <p>Goles, asistencias, paradas y rendimiento.</p>
+          <a href="#clasificacion">PRÓXIMAMENTE →</a>
+        </div>
+
+        <div class="card">
+          <h3>🔥 Récords</h3>
+          <p>Descubre los mejores registros de la competición.</p>
+          <a href="#clasificacion">PRÓXIMAMENTE →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="partidos" style="margin-top: 55px;">
+      <h2 class="section-title">PARTIDOS</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>⚽ Últimos resultados</h3>
+          <p>Los resultados de los enfrentamientos de la liga.</p>
+        </div>
+
+        <div class="card">
+          <h3>📅 Próximos partidos</h3>
+          <p>Consulta los siguientes enfrentamientos.</p>
+        </div>
+
+        <div class="card">
+          <h3>📝 Registrar partido</h3>
+          <p>Espacio para el registro de nuevos resultados.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="jugadores" style="margin-top: 55px;">
+      <h2 class="section-title">JUGADORES</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>👤 Perfiles</h3>
+          <p>Conoce a los participantes de TIB League.</p>
+        </div>
+
+        <div class="card">
+          <h3>⭐ MVP</h3>
+          <p>Descubre quién destaca en cada jornada.</p>
+        </div>
+
+        <div class="card">
+          <h3>🎮 Comunidad</h3>
+          <p>Los jugadores que forman parte de la liga.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2 class="section-title">SOBRE TIB LEAGUE</h2>
+      <p>
+        TIB League es una competición creada para reunir jugadores,
+        organizar enfrentamientos y seguir su evolución.
+        Aquí empieza la competición.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 <span>TIB LEAGUE</span> — ALL RIGHTS RESERVED
+  </footer>
+
+</body>
+</html>
