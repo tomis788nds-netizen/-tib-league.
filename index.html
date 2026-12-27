@@ -468,6 +468,42 @@
     © 2026 <span>TIB LEAGUE</span> — ALL RIGHTS RESERVED
   </footer>
 
+<script>
+function showPage(pageId) {
+  const pages = document.querySelectorAll(".page");
+  const buttons = document.querySelectorAll("#mainNav button");
+
+  pages.forEach(page => {
+    page.classList.remove("active");
+  });
+
+  buttons.forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageId);
+  const selectedButton = document.querySelector(
+    '#mainNav button[data-page="' + pageId + '"]'
+  );
+
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+  }
+
+  if (selectedButton) {
+    selectedButton.classList.add("active");
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("#mainNav button").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+</script>
+
 </body>
 </html>
 
