@@ -21,19 +21,21 @@
     }
 
     header {
-      height: 75px;
-      padding: 0 7%;
+      min-height: 82px;
+      padding: 0 3%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #111;
+      gap: 20px;
+      background: #101010;
       border-bottom: 2px solid #e32636;
     }
 
     .logo {
-      font-size: 27px;
+      font-size: 25px;
       font-weight: 900;
       letter-spacing: 2px;
+      white-space: nowrap;
     }
 
     .logo span {
@@ -42,31 +44,60 @@
 
     nav {
       display: flex;
-      gap: 25px;
+      align-items: center;
+      justify-content: center;
+      gap: 17px;
+      flex: 1;
     }
 
     nav a {
       color: #ddd;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 12px;
       font-weight: bold;
+      white-space: nowrap;
       transition: 0.2s;
     }
 
-    nav a:hover {
+    nav a:hover,
+    nav a.active {
+      color: #e32636;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+
+    .header-icons a {
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+      transition: 0.2s;
+    }
+
+    .header-icons a:hover {
       color: #e32636;
     }
 
     .hero {
-      min-height: 490px;
-      padding: 80px 20px;
+      position: relative;
+      min-height: 480px;
+      padding: 70px 7%;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      text-align: center;
+      overflow: hidden;
       background:
-        radial-gradient(ellipse at center, #351015 0%, #151010 45%, #090909 80%);
+        radial-gradient(ellipse at 85% 50%, #55151e 0%, #251014 30%, transparent 65%),
+        linear-gradient(110deg, #090909 15%, #151010 65%, #310d13 100%);
+      border-bottom: 1px solid #292020;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
     }
 
     .hero-label {
@@ -74,14 +105,14 @@
       font-weight: bold;
       letter-spacing: 5px;
       font-size: 13px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .hero h1 {
-      font-size: clamp(42px, 8vw, 82px);
+      font-size: clamp(42px, 6vw, 76px);
       font-weight: 900;
-      line-height: 1;
-      margin-bottom: 20px;
+      line-height: 1.05;
+      margin-bottom: 22px;
     }
 
     .hero h1 span {
@@ -91,19 +122,19 @@
     .hero p {
       color: #bbb;
       font-size: 17px;
-      max-width: 550px;
-      line-height: 1.6;
+      max-width: 520px;
+      line-height: 1.7;
     }
 
     .hero-button {
       display: inline-block;
-      margin-top: 35px;
-      padding: 15px 32px;
+      margin-top: 32px;
+      padding: 15px 30px;
       background: #e32636;
       color: white;
       text-decoration: none;
       font-weight: bold;
-      border-radius: 4px;
+      border-radius: 5px;
       transition: 0.2s;
     }
 
@@ -112,14 +143,34 @@
       transform: translateY(-2px);
     }
 
+    .hero-indicators {
+      position: absolute;
+      bottom: 28px;
+      left: 7%;
+      display: flex;
+      gap: 9px;
+    }
+
+    .hero-indicators span {
+      width: 25px;
+      height: 5px;
+      border-radius: 5px;
+      background: #555;
+    }
+
+    .hero-indicators span.selected {
+      width: 42px;
+      background: #e32636;
+    }
+
     main {
-      max-width: 1150px;
+      max-width: 1350px;
       margin: auto;
-      padding: 55px 25px;
+      padding: 55px 4%;
     }
 
     .section-title {
-      font-size: 27px;
+      font-size: 25px;
       margin-bottom: 25px;
       border-left: 4px solid #e32636;
       padding-left: 14px;
@@ -129,6 +180,10 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
+    }
+
+    #accesos .cards {
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .card {
@@ -146,14 +201,14 @@
     }
 
     .card h3 {
-      font-size: 19px;
+      font-size: 18px;
       margin-bottom: 12px;
     }
 
     .card p {
       color: #999;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     .card a {
@@ -166,11 +221,14 @@
     }
 
     .about {
-      margin-top: 55px;
       padding: 30px;
       background: #151515;
       border-radius: 7px;
       border: 1px solid #292929;
+    }
+
+    .about h3 {
+      margin-bottom: 15px;
     }
 
     .about p {
@@ -192,26 +250,49 @@
       font-weight: bold;
     }
 
+    @media (max-width: 1000px) {
+      header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 18px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      #accesos .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 700px) {
       header {
-        height: auto;
-        padding: 20px;
         flex-direction: column;
         gap: 18px;
       }
 
       nav {
-        flex-wrap: wrap;
         justify-content: center;
-        gap: 15px;
       }
 
-      .cards {
+      .cards,
+      #accesos .cards {
         grid-template-columns: 1fr;
       }
 
       .hero {
         min-height: 400px;
+        padding: 55px 25px;
+      }
+
+      .hero-label {
+        letter-spacing: 3px;
+      }
+
+      main {
+        padding: 40px 20px;
       }
     }
   </style>
@@ -219,112 +300,175 @@
 
 <body>
 
+  <!-- CABECERA -->
   <header>
     <div class="logo">TIB<span>.</span> LEAGUE</div>
 
     <nav>
-      <a href="#inicio">INICIO</a>
+      <a href="#inicio" class="active">INICIO</a>
+      <a href="#individual">INDIVIDUAL</a>
       <a href="#clasificacion">CLASIFICACIÓN</a>
-      <a href="#partidos">PARTIDOS</a>
-      <a href="#jugadores">JUGADORES</a>
+      <a href="#clubes">CLUBES</a>
+      <a href="#rocket-league">ROCKET LEAGUE</a>
+      <a href="#torneos">TORNEOS</a>
+      <a href="#amigos">AMIGOS</a>
+      <a href="#disenos">DISEÑOS</a>
     </nav>
+
+    <div class="header-icons">
+      <a href="#notificaciones" title="Notificaciones">♧</a>
+      <a href="#ajustes" title="Ajustes">⚙</a>
+      <a href="#perfil" title="Perfil">●</a>
+    </div>
   </header>
 
+  <!-- BANNER DE BIENVENIDA -->
   <section class="hero" id="inicio">
-    <div class="hero-label">THE COMPETITION STARTS HERE</div>
 
-    <h1>WELCOME TO<br><span>TIB LEAGUE</span></h1>
+    <div class="hero-content">
+      <div class="hero-label">THE COMPETITION STARTS HERE</div>
 
-    <p>
-      Tres jugadores. Una competición.
-      Un solo objetivo: convertirse en campeón.
-    </p>
+      <h1>
+        BIENVENIDO A<br>
+        <span>TIB LEAGUE</span>
+      </h1>
 
-    <a href="#partidos" class="hero-button">EXPLORAR LA LIGA</a>
+      <p>
+        Compite, progresa y demuestra de qué eres capaz.
+        La competición empieza aquí.
+      </p>
+
+      <a href="#torneos" class="hero-button">
+        EXPLORAR TORNEOS
+      </a>
+    </div>
+
+    <div class="hero-indicators">
+      <span class="selected"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
   </section>
 
+  <!-- CONTENIDO PRINCIPAL -->
   <main>
 
-    <section id="clasificacion">
-      <h2 class="section-title">CLASIFICACIÓN</h2>
+    <!-- ACCESOS RÁPIDOS -->
+    <section id="accesos">
+      <h2 class="section-title">ACCESOS RÁPIDOS</h2>
 
       <div class="cards">
+
         <div class="card">
-          <h3>🏆 Clasificación general</h3>
-          <p>Consulta las posiciones y los puntos de cada jugador.</p>
-          <a href="#clasificacion">PRÓXIMAMENTE →</a>
+          <h3>⚽ Registrar partido</h3>
+          <p>Registra resultados y estadísticas de tus partidos.</p>
+          <a href="#individual">ACCEDER →</a>
         </div>
 
         <div class="card">
-          <h3>📊 Estadísticas</h3>
-          <p>Goles, asistencias, paradas y rendimiento.</p>
-          <a href="#clasificacion">PRÓXIMAMENTE →</a>
+          <h3>🏆 Clasificación</h3>
+          <p>Consulta las posiciones y estadísticas de los jugadores.</p>
+          <a href="#clasificacion">ACCEDER →</a>
         </div>
 
         <div class="card">
-          <h3>🔥 Récords</h3>
-          <p>Descubre los mejores registros de la competición.</p>
-          <a href="#clasificacion">PRÓXIMAMENTE →</a>
+          <h3>🎮 Torneos</h3>
+          <p>Descubre las próximas competiciones de TIB League.</p>
+          <a href="#torneos">ACCEDER →</a>
         </div>
+
+        <div class="card">
+          <h3>🎨 Diseños</h3>
+          <p>Explora los mejores diseños de coches de la comunidad.</p>
+          <a href="#disenos">ACCEDER →</a>
+        </div>
+
       </div>
     </section>
 
-    <section id="partidos" style="margin-top: 55px;">
-      <h2 class="section-title">PARTIDOS</h2>
+    <!-- NOTICIAS -->
+    <section id="noticias" style="margin-top: 55px;">
+      <h2 class="section-title">ÚLTIMAS NOTICIAS</h2>
 
       <div class="cards">
+
         <div class="card">
-          <h3>⚽ Últimos resultados</h3>
-          <p>Los resultados de los enfrentamientos de la liga.</p>
+          <h3>🚀 Noticias de Rocket League</h3>
+          <p>Actualizaciones, novedades y noticias del juego.</p>
+          <a href="#rocket-league">LEER MÁS →</a>
         </div>
 
         <div class="card">
-          <h3>📅 Próximos partidos</h3>
-          <p>Consulta los siguientes enfrentamientos.</p>
+          <h3>🔥 Noticias de TIB League</h3>
+          <p>Descubre los anuncios y novedades de nuestra comunidad.</p>
+          <a href="#noticias">LEER MÁS →</a>
         </div>
 
         <div class="card">
-          <h3>📝 Registrar partido</h3>
-          <p>Espacio para el registro de nuevos resultados.</p>
+          <h3>🏅 Esports y RLCS</h3>
+          <p>Eventos, equipos y novedades del competitivo.</p>
+          <a href="#rocket-league">LEER MÁS →</a>
         </div>
+
       </div>
     </section>
 
-    <section id="jugadores" style="margin-top: 55px;">
-      <h2 class="section-title">JUGADORES</h2>
+    <!-- TORNEOS DESTACADOS -->
+    <section id="torneos" style="margin-top: 55px;">
+      <h2 class="section-title">TORNEOS DESTACADOS</h2>
 
       <div class="cards">
+
         <div class="card">
-          <h3>👤 Perfiles</h3>
-          <p>Conoce a los participantes de TIB League.</p>
+          <h3>🏆 Próximos torneos</h3>
+          <p>Competiciones que todavía no han comenzado.</p>
+          <a href="#torneos">VER TORNEOS →</a>
         </div>
 
         <div class="card">
-          <h3>⭐ MVP</h3>
-          <p>Descubre quién destaca en cada jornada.</p>
+          <h3>🔴 Torneos en curso</h3>
+          <p>Competiciones que se están disputando actualmente.</p>
+          <a href="#torneos">VER RESULTADOS →</a>
         </div>
 
         <div class="card">
-          <h3>🎮 Comunidad</h3>
-          <p>Los jugadores que forman parte de la liga.</p>
+          <h3>✅ Torneos finalizados</h3>
+          <p>Consulta ganadores y resultados anteriores.</p>
+          <a href="#torneos">VER HISTORIAL →</a>
         </div>
+
       </div>
     </section>
 
-    <section class="about">
-      <h2 class="section-title">SOBRE TIB LEAGUE</h2>
-      <p>
-        TIB League es una competición creada para reunir jugadores,
-        organizar enfrentamientos y seguir su evolución.
-        Aquí empieza la competición.
-      </p>
+    <!-- ACTIVIDAD RECIENTE -->
+    <section id="actividad" style="margin-top: 55px;">
+      <h2 class="section-title">ACTIVIDAD RECIENTE</h2>
+
+      <div class="about">
+        <h3>Tu comunidad en movimiento</h3>
+
+        <p>
+          Aquí aparecerán los últimos partidos de tus amigos,
+          novedades de tus clubes, nuevos diseños publicados
+          y actividad de los jugadores que sigues.
+        </p>
+
+        <p style="margin-top: 15px;">
+          La actividad se personalizará para cada usuario.
+        </p>
+      </div>
     </section>
 
   </main>
 
+  <!-- PIE DE PÁGINA -->
   <footer>
     © 2026 <span>TIB LEAGUE</span> — ALL RIGHTS RESERVED
   </footer>
 
 </body>
 </html>
+
+
