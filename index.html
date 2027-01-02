@@ -6715,6 +6715,297 @@ initializeTIBLeague();
 </script>
 
 </div>
+
+<style>
+/* ROCKET LEAGUE */
+.rl-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.rl-menu-button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rl-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 175px;
+  padding: 8px;
+  background: var(--surface, #17191f);
+  border: 1px solid var(--border, #333);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  z-index: 1000;
+}
+
+.rl-dropdown.open {
+  display: grid;
+  gap: 5px;
+}
+
+.rl-dropdown button {
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--white, #fff);
+  background: transparent;
+  cursor: pointer;
+}
+
+.rl-dropdown button:hover {
+  background: var(--surface-2, #292c34);
+  color: var(--red, #ed3038);
+}
+
+.rl-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.rl-heading h2 {
+  margin: 0;
+}
+
+.rl-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.rl-tab {
+  padding: 10px 18px;
+  border: 1px solid var(--border, #333);
+  border-radius: 9px;
+  background: var(--surface, #17191f);
+  color: var(--white, #fff);
+  cursor: pointer;
+}
+
+.rl-tab.active {
+  background: var(--red, #ed3038);
+  border-color: var(--red, #ed3038);
+  color: white;
+}
+
+.rl-panel {
+  background: var(--surface, #17191f);
+  border: 1px solid var(--border, #333);
+  border-radius: 14px;
+  padding: 24px;
+  min-height: 220px;
+}
+
+.rl-panel h3 {
+  margin-top: 0;
+}
+
+.rl-empty {
+  text-align: center;
+  padding: 35px 12px;
+  color: var(--muted, #aaa);
+}
+
+.rl-empty .rl-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.rl-label {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(230,40,50,.12);
+  color: var(--red, #ed3038);
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .rl-panel {
+    padding: 17px;
+  }
+}
+</style>
+
+<script>
+(function addRocketLeagueSection() {
+  const app = document.getElementById("app");
+  const nav = app?.querySelector(".main-nav");
+  const main = app?.querySelector("main");
+
+  if (!app || !nav || !main) return;
+
+  // Evitar duplicados si el código se ejecuta otra vez.
+  if (document.getElementById("rocketLeagueContent")) return;
+
+  // Crear el apartado desplegable en la navegación.
+  const wrapper = document.createElement("div");
+  wrapper.className = "rl-menu-wrap";
+
+  wrapper.innerHTML = `
+    <button type="button"
+      class="nav-button rl-menu-button"
+      id="rlMenuButton"
+      aria-expanded="false">
+      ROCKET LEAGUE ▾
+    </button>
+
+    <div class="rl-dropdown" id="rlDropdown">
+      <button type="button" data-rl-tab="news">📰 Noticias</button>
+      <button type="button" data-rl-tab="shop">🛒 Tienda</button>
+    </div>
+  `;
+
+  nav.appendChild(wrapper);
+
+  // Crear la página principal de Rocket League.
+  const page = document.createElement("section");
+  page.id = "rocketLeagueContent";
+  page.className = "page";
+
+  page.innerHTML = `
+    <div class="rl-heading">
+      <div>
+        <span class="rl-label">ROCKET LEAGUE</span>
+        <h2>Rocket League</h2>
+        <p>Todo lo relacionado con el juego, dentro de TIB League.</p>
+      </div>
+    </div>
+
+    <div class="rl-tabs">
+      <button class="rl-tab active" data-rl-tab="news">
+        📰 Noticias
+      </button>
+      <button class="rl-tab" data-rl-tab="shop">
+        🛒 Tienda
+      </button>
+    </div>
+
+    <div id="rlSectionContent"></div>
+  `;
+
+  main.appendChild(page);
+
+  let currentSection = "news";
+
+  function renderRocketLeagueSection() {
+    const content = document.getElementById("rlSectionContent");
+    if (!content) return;
+
+    page.querySelectorAll(".rl-tab").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.rlTab === currentSection
+      );
+    });
+
+    if (currentSection === "news") {
+      content.innerHTML = `
+        <div class="rl-panel">
+          <h3>Noticias de Rocket League</h3>
+          <p>Las últimas novedades del juego y del competitivo.</p>
+
+          <div class="rl-empty">
+            <div class="rl-icon">📰</div>
+            <h3>Próximamente</h3>
+            <p>
+              Aquí aparecerán noticias de Rocket League,
+              RLCS, actualizaciones y competiciones.
+            </p>
+            <p>
+              Conectaremos fuentes fiables para mostrar
+              información actualizada.
+            </p>
+          </div>
+        </div>
+      `;
+    } else {
+      content.innerHTML = `
+        <div class="rl-panel">
+          <h3>Tienda de Rocket League</h3>
+          <p>Consulta los artículos disponibles en la tienda del juego.</p>
+
+          <div class="rl-empty">
+            <div class="rl-icon">🛒</div>
+            <h3>Tienda próximamente</h3>
+            <p>
+              Aquí mostraremos los artículos, sus imágenes
+              y sus precios cuando tengamos una fuente
+              de datos compatible.
+            </p>
+            <p>
+              No se mostrarán artículos inventados ni precios falsos.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  function openRocketLeague(section) {
+    currentSection = section;
+
+    const dropdown = document.getElementById("rlDropdown");
+    const menuButton = document.getElementById("rlMenuButton");
+
+    dropdown?.classList.remove("open");
+    menuButton?.setAttribute("aria-expanded", "false");
+
+    renderRocketLeagueSection();
+
+    if (typeof showPage === "function") {
+      showPage("rocketLeagueContent", menuButton);
+    }
+  }
+
+  // Abrir y cerrar el desplegable.
+  document.getElementById("rlMenuButton").addEventListener("click", () => {
+    const dropdown = document.getElementById("rlDropdown");
+    const button = document.getElementById("rlMenuButton");
+    const isOpen = dropdown.classList.toggle("open");
+
+    button.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  // Opciones del desplegable y pestañas internas.
+  wrapper.querySelectorAll("[data-rl-tab]").forEach(button => {
+    button.addEventListener("click", () => {
+      openRocketLeague(button.dataset.rlTab);
+    });
+  });
+
+  page.querySelectorAll(".rl-tab").forEach(button => {
+    button.addEventListener("click", () => {
+      currentSection = button.dataset.rlTab;
+      renderRocketLeagueSection();
+    });
+  });
+
+  // Cerrar el desplegable al pulsar fuera.
+  document.addEventListener("click", event => {
+    if (!wrapper.contains(event.target)) {
+      document.getElementById("rlDropdown")?.classList.remove("open");
+      document.getElementById("rlMenuButton")
+        ?.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  renderRocketLeagueSection();
+})();
+</script>
+
 </body>
 </html>
 
